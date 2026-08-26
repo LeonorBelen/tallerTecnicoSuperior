@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre el Cerro Kallami — Proyecto de Ingeniería de Sistemas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #1b1611;
+        --bg-alt: #221b15;
+        --card: #271f18;
+        --card-line: #3a322a;
+        --gold: #c99a4b;
+        --gold-soft: #8c7038;
+        --teal: #5c9186;
+        --teal-soft: #2e4f48;
+        --coral: #c1573d;
+        --coral-soft: #5c332a;
+        --ink: #efe7d8;
+        --ink-dim: #b7ac94;
+        --ink-faint: #8a7f68;
+        --display: "Fraunces", serif;
+        --body: "Work Sans", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+        --max: 1040px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        background: var(--bg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--body);
+        line-height: 1.65;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      img,
+      svg {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .eyebrow .num {
+        color: var(--ink-faint);
+      }
+      .section {
+        padding: 96px 0;
+        border-bottom: 1px solid var(--card-line);
+      }
+      .section.alt {
+        background: var(--bg-alt);
+      }
+      .section h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin-bottom: 28px;
+      }
+      .lede {
+        font-size: 18px;
+        color: var(--ink-dim);
+        max-width: 640px;
+        margin-bottom: 36px;
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--teal));
+        width: 0%;
+        z-index: 60;
+        transition: width 0.1s linear;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 14px 24px;
+        background: rgba(27, 22, 17, 0.92);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--card-line);
+      }
+      .topbar-title {
+        font-family: var(--display);
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .topnav {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      .topnav a {
+        white-space: nowrap;
+        color: var(--ink-dim);
+        text-decoration: none;
+        padding: 4px 2px;
+        border-bottom: 1px solid transparent;
+      }
+      .topnav a:hover,
+      .topnav a.active {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .topnav::-webkit-scrollbar {
+        height: 3px;
+      }
+
+      .trail {
+        position: fixed;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: none;
+        flex-direction: column;
+        gap: 11px;
+        z-index: 40;
+      }
+      @media (min-width: 960px) {
+        .trail {
+          display: flex;
+        }
+      }
+      .trail button {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: transparent;
+        border: 1.5px solid var(--ink-faint);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .trail button.active {
+        background: var(--gold);
+        border-color: var(--gold);
+        transform: scale(1.3);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 92vh;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        border-bottom: 1px solid var(--card-line);
+        background: radial-gradient(
+          ellipse at 50% 30%,
+          #2a2015 0%,
+          #1b1611 60%
+        );
+      }
+      .hero-glow {
+        position: absolute;
+        left: 50%;
+        top: 38%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(
+          circle,
+          rgba(201, 154, 75, 0.35) 0%,
+          rgba(201, 154, 75, 0) 70%
+        );
+        transform: translate(-50%, -50%);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-glow {
+          animation: pulse 6s ease-in-out infinite;
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .hero-mountain {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 46%;
+        background: #120d09;
+        clip-path: polygon(
+          0% 100%,
+          0% 55%,
+          10% 40%,
+          22% 62%,
+          34% 22%,
+          48% 58%,
+          58% 12%,
+          70% 50%,
+          82% 30%,
+          92% 55%,
+          100% 42%,
+          100% 100%
+        );
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        padding: 0 24px 72px;
+        max-width: var(--max);
+        margin: 0 auto;
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 7vw, 76px);
+        margin: 14px 0 10px;
+      }
+      .hero p.sub {
+        font-size: clamp(16px, 2vw, 20px);
+        color: var(--ink-dim);
+        max-width: 520px;
+        margin-bottom: 26px;
+      }
+      .hero .meta {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--card-line);
+        padding-top: 16px;
+        max-width: 560px;
+      }
+      .hero .meta b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .scroll-cue {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--gold);
+        margin-top: 28px;
+      }
+
+      .relato-quote {
+        font-family: var(--display);
+        font-size: clamp(20px, 2.6vw, 26px);
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--ink);
+        max-width: 720px;
+        border-left: 2px solid var(--gold);
+        padding-left: 24px;
+        margin-bottom: 28px;
+      }
+      .source-line {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--gold);
+      }
+
+      .flow4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        margin-top: 12px;
+      }
+      @media (max-width: 800px) {
+        .flow4 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .flow4 .step {
+        padding: 22px 20px;
+        border-top: 3px solid var(--gold-soft);
+        position: relative;
+      }
+      .flow4 .step:nth-child(1),
+      .flow4 .step:nth-child(2) {
+        border-top-color: var(--gold);
+      }
+      .flow4 .step:nth-child(3),
+      .flow4 .step:nth-child(4) {
+        border-top-color: var(--teal);
+      }
+      .flow4 .step .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-faint);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .flow4 .step h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .flow4 .step p {
+        font-size: 14px;
+        color: var(--ink-dim);
+      }
+      @media (min-width: 801px) {
+        .flow4 .step:not(:last-child)::after {
+          content: "→";
+          position: absolute;
+          right: -10px;
+          top: 26px;
+          color: var(--ink-faint);
+          font-family: var(--mono);
+        }
+      }
+
+      .script-part {
+        margin-bottom: 40px;
+      }
+      .script-part h3 {
+        font-size: 14px;
+        color: var(--gold);
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 18px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--card-line);
+      }
+      .script-scene {
+        margin-bottom: 20px;
+        padding-left: 16px;
+        border-left: 2px solid var(--card-line);
+      }
+      .script-scene.a {
+        border-left-color: var(--gold-soft);
+      }
+      .script-scene.b {
+        border-left-color: var(--teal-soft);
+      }
+      .script-scene.c {
+        border-left-color: var(--ink-faint);
+      }
+      .script-scene .tagline {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--teal);
+        margin-bottom: 6px;
+      }
+      .script-scene .tagline b {
+        color: var(--gold);
+        font-weight: 500;
+      }
+      .script-scene p.visual {
+        font-size: 14.5px;
+        color: var(--ink-dim);
+        margin-bottom: 8px;
+      }
+      .script-scene .dialogo {
+        font-style: italic;
+        font-size: 14px;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .script-scene .dialogo b {
+        font-style: normal;
+        color: var(--gold);
+      }
+      .subhead {
+        font-size: 15px;
+        margin: 36px 0 14px;
+        font-weight: 600;
+      }
+      .subhead:first-child {
+        margin-top: 0;
+      }
+
+      .camino-list {
+        border-left: 1px solid var(--card-line);
+        margin-left: 8px;
+      }
+      .camino-item {
+        position: relative;
+        padding: 0 0 34px 32px;
+      }
+      .camino-item:last-child {
+        padding-bottom: 0;
+      }
+      .camino-item::before {
+        content: attr(data-n);
+        position: absolute;
+        left: -13px;
+        top: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--bg-alt);
+        border: 1.5px solid var(--gold);
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .section.alt .camino-item::before {
+        background: var(--bg);
+      }
+      .camino-item h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      .camino-item p {
+        font-size: 14px;
+        color: var(--ink-dim);
+        max-width: 600px;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      @media (max-width: 900px) {
+        .story-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .story-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .story-card {
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .story-img {
+        aspect-ratio: 16/10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        border-bottom: 1px dashed var(--card-line);
+        color: var(--ink-faint);
+        font-family: var(--mono);
+        font-size: 11px;
+        text-align: center;
+        padding: 12px;
+        background: repeating-linear-gradient(
+          135deg,
+          #241c15 0 10px,
+          #221b15 10px 20px
+        );
+      }
+      .story-body {
+        padding: 14px 16px;
+      }
+      .story-body .n {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--gold);
+        letter-spacing: 0.06em;
+      }
+      .story-body .plano {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--teal);
+        margin-bottom: 6px;
+        display: inline-block;
+      }
+      .story-body p {
+        font-size: 13.5px;
+        color: var(--ink-dim);
+      }
+      .story-body .dur {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      .video-frame {
+        aspect-ratio: 16/9;
+        max-width: 760px;
+        margin: 0 auto;
+        border-radius: 8px;
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        color: var(--ink-faint);
+        text-align: center;
+        padding: 24px;
+      }
+      .play-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1.5px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .play-icon::after {
+        content: "";
+        border-style: solid;
+        border-width: 8px 0 8px 14px;
+        border-color: transparent transparent transparent var(--gold);
+        margin-left: 4px;
+      }
+      .video-frame .hint {
+        font-family: var(--mono);
+        font-size: 12px;
+        max-width: 360px;
+      }
+
+      .ia-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      @media (max-width: 960px) {
+        .ia-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .ia-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .ia-card {
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-radius: 6px;
+        padding: 16px;
+      }
+      .ia-card .step-n {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+      .ia-card h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .ia-card p {
+        font-size: 12.5px;
+        color: var(--ink-dim);
+      }
+      .example-badge {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--coral);
+        border: 1px solid var(--coral-soft);
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      th {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--gold);
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--card-line);
+      }
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--card-line);
+        color: var(--ink-dim);
+        vertical-align: top;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-bottom: 36px;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      @media (max-width: 760px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .sysflow {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        max-width: 420px;
+      }
+      .sysflow .box {
+        border: 1px solid var(--card-line);
+        background: var(--card);
+        border-radius: 6px;
+        padding: 14px 16px;
+      }
+      .sysflow .box .t {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .sysflow .box .s {
+        font-size: 13.5px;
+        color: var(--ink-dim);
+      }
+      .sysflow .arrow {
+        align-self: center;
+        color: var(--ink-faint);
+        font-family: var(--mono);
+        padding: 6px 0;
+      }
+      .sysflow.gold .box:nth-last-child(2) .t {
+        color: var(--gold);
+      }
+      .sysflow.gold .box:last-child {
+        border-color: var(--coral-soft);
+      }
+      .sysflow.gold .box:last-child .t {
+        color: var(--coral);
+      }
+      .sysflow.teal .box:last-child {
+        border-color: var(--teal-soft);
+      }
+      .sysflow.teal .box:last-child .t {
+        color: var(--teal);
+      }
+      .sysflow .box:not(:last-child):not(:nth-last-child(2)) .t {
+        color: var(--ink-faint);
+      }
+
+      .eps-block dt {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 14px;
+      }
+      .eps-block dd {
+        color: var(--ink-dim);
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .eps-block h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+
+      .callout {
+        border: 1px solid var(--coral-soft);
+        background: rgba(193, 87, 61, 0.08);
+        border-radius: 6px;
+        padding: 20px 22px;
+        margin: 24px 0;
+      }
+      .callout .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--coral);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .callout p {
+        font-size: 14.5px;
+        color: var(--ink-dim);
+      }
+
+      .improve {
+        border: 1px solid var(--teal-soft);
+        background: rgba(92, 145, 134, 0.08);
+        border-radius: 6px;
+        padding: 20px 22px;
+        margin: 24px 0;
+      }
+      .improve .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .improve ol {
+        margin-left: 18px;
+        color: var(--ink-dim);
+        font-size: 14.5px;
+      }
+      .improve li {
+        margin-bottom: 6px;
+      }
+
+      .slides-wrap {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .slides {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-radius: 8px;
+        min-height: 280px;
+        overflow: hidden;
+      }
+      .slide {
+        display: none;
+        padding: 36px 32px;
+      }
+      .slide.active {
+        display: block;
+      }
+      .slide .k {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--gold);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .slide h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+      .slide p {
+        font-size: 14.5px;
+        color: var(--ink-dim);
+      }
+      .slide-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      .slide-controls button {
+        font-family: var(--mono);
+        font-size: 12px;
+        background: transparent;
+        border: 1px solid var(--card-line);
+        color: var(--ink);
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .slide-controls button:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--card-line);
+      }
+      .dots span.active {
+        background: var(--gold);
+      }
+
+      .reflect-box {
+        border: 1px dashed var(--card-line);
+        border-radius: 6px;
+        padding: 20px;
+        margin-top: 20px;
+        color: var(--ink-faint);
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .link-box {
+        border: 1px dashed var(--gold-soft);
+        border-radius: 6px;
+        padding: 22px;
+        color: var(--ink-dim);
+        font-family: var(--mono);
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 640px;
+      }
+      .link-box .ico {
+        color: var(--gold);
+        font-size: 16px;
+      }
+
+      .credits-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 40px;
+        font-size: 14.5px;
+      }
+      @media (max-width: 600px) {
+        .credits-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .credits-grid dt {
+        color: var(--ink-faint);
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 16px;
+      }
+      .credits-grid dd {
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      footer.end {
+        text-align: center;
+        padding: 40px 0;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-faint);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="topbar">
+      <span class="topbar-title">Cerro Kallami</span>
+      <nav class="topnav" id="topnav">
+        <a href="#inicio">Inicio</a>
+        <a href="#relato">Relato</a>
+        <a href="#adaptacion">Adaptación</a>
+        <a href="#video">Video</a>
+        <a href="#guion">Guion y storyboard</a>
+        <a href="#camino">Camino del Héroe</a>
+        <a href="#actores">Actores</a>
+        <a href="#diagrama">Diagrama</a>
+        <a href="#eps">Entrada-Proceso-Salida</a>
+        <a href="#problema">Problema y propuesta</a>
+        <a href="#ia">Evidencia de IA</a>
+        <a href="#conclusiones">Conclusiones</a>
+        <a href="#creditos">Créditos</a>
+      </nav>
+    </header>
+
+    <nav class="trail" id="trail" aria-label="Progreso del proyecto"></nav>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-mountain"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">
+            <span class="num">00</span> Taller de Proyectos — Carrera de
+            Informática
+          </p>
+          <h1>Sobre el Cerro Kallami</h1>
+          <p class="sub">Del relato a una experiencia audiovisual y digital.</p>
+          <div class="meta">
+            Relato de <b>Mariano Quispe Pucarani</b> · Cota Cota, 2006<br />
+            Adaptado por <b>Leonor Belen Chavarria De La Cruz</b> · Mención en
+            <b>Ingeniería de Sistemas</b>
+          </div>
+          <p class="scroll-cue">Comienza el camino ↓</p>
+        </div>
+      </section>
+
+      <section id="relato" class="section">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">01</span> El relato</p>
+          <h2>El cerro que exige reconocer a los suyos</h2>
+          <p class="relato-quote">
+            Cuentan que el cerro Kallami guarda mucha riqueza en su interior. Un
+            forastero llega buscando la plata del cerro y ofrece, a cambio, a un
+            hombre aymara. La montaña se abre y revela cántaros llenos de plata
+            — y una verdad que el forastero no esperaba: ese hombre es su nieto.
+            El cerro no vende su riqueza; la reconoce y la entrega solo a quien
+            tiene derecho sobre ella. Quien insiste en tomar más de lo que le
+            corresponde, desaparece dentro de la montaña.
+          </p>
+          <p class="source-line">
+            Narrado por Mariano Quispe Pucarani · Cota Cota, 14 de mayo de 2006
+          </p>
+        </div>
+      </section>
+
+      <section id="adaptacion" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">02</span> Adaptación</p>
+          <h2>Del relato al problema, del problema a la propuesta</h2>
+          <p class="lede">
+            Así se conecta el conflicto original del relato con un problema
+            equivalente que resuelve la Ingeniería de Sistemas hoy.
+          </p>
+          <div class="flow4">
+            <div class="step">
+              <div class="tag">Relato original</div>
+              <h3>Pago sin consentimiento</h3>
+              <p>
+                Un forastero ofrece a una persona como pago por un recurso, sin
+                verificar vínculo ni pedir consentimiento.
+              </p>
+            </div>
+            <div class="step">
+              <div class="tag">Problema humano/cultural</div>
+              <h3>Explotación sin reciprocidad</h3>
+              <p>
+                Se intenta extraer un recurso ajeno sin legitimidad ni respeto
+                por quienes tienen derecho sobre él.
+              </p>
+            </div>
+            <div class="step">
+              <div class="tag">Reinterpretación actual</div>
+              <h3>Extractivismo sin consulta</h3>
+              <p>
+                El mismo problema aparece hoy en proyectos de extracción de
+                recursos sin consulta previa efectiva.
+              </p>
+            </div>
+            <div class="step">
+              <div class="tag">Propuesta tecnológica</div>
+              <h3>Sistema con verificación</h3>
+              <p>
+                Un sistema de consulta previa y trazabilidad que exige
+                consentimiento antes de autorizar cualquier extracción.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="video" class="section">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">03</span> Video de máximo 2 minutos
+          </p>
+          <h2>El video</h2>
+          <div class="video-frame" style="padding:0;overflow:hidden;">
+            <iframe width="790" height="410" src="https://www.youtube.com/embed/deGhMjFa95U?si=vKbG9lWppUqU9jMj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+      </section>
+
+      <section id="guion" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">04</span> Guion breve y storyboard
+          </p>
+          <h2>Guion breve</h2>
+
+          <div class="script-part">
+            <h3>Parte A — Relato original (1:10 a 1:25)</h3>
+            <div class="script-scene a">
+              <div class="tagline"><b>Escena A1</b> · Plano general</div>
+              <p class="visual">
+                Atardecer en el altiplano. El cerro Kallami se alza imponente.
+              </p>
+              <p class="dialogo">
+                <b>Narrador (voz en off):</b> "Dicen que ese cerro Kallami es
+                grande y tiene harta plata..."
+              </p>
+            </div>
+            <div class="script-scene a">
+              <div class="tagline"><b>Escena A2</b> · Plano medio</div>
+              <p class="visual">
+                El gringo llega a las faldas del cerro junto al hombre aymara.
+              </p>
+              <p class="dialogo">
+                <b>Gringo:</b> "Te voy a pagar con este hombre aymara."
+              </p>
+            </div>
+            <div class="script-scene a">
+              <div class="tagline">
+                <b>Escena A3</b> · Plano general → primer plano
+              </div>
+              <p class="visual">
+                El cerro se abre; aparece una puerta de piedra. Ambos entran.
+              </p>
+              <p class="dialogo">
+                <b>Gringo:</b> "Te he traído esta persona aymara para pagarte y
+                tú me vas a dar plata, dame la mina."
+              </p>
+            </div>
+            <div class="script-scene a">
+              <div class="tagline"><b>Escena A4</b> · Plano medio</div>
+              <p class="visual">
+                Interior del cerro: cántaros llenos de plata, luz cálida y
+                misteriosa.
+              </p>
+              <p class="dialogo">
+                <b>Cerro:</b> "No, no te puedo dar nada, este hombre es mi
+                nieto, tú no me puedes dar a mi nieto."
+              </p>
+            </div>
+            <div class="script-scene a">
+              <div class="tagline"><b>Escena A5</b> · Primer plano</div>
+              <p class="visual">
+                El cerro llama al hombre aymara y le entrega plata de un
+                cántaro.
+              </p>
+              <p class="dialogo"><b>Cerro:</b> "Este es mi nieto, ven aquí."</p>
+            </div>
+            <div class="script-scene a">
+              <div class="tagline">
+                <b>Escena A6</b> · Plano medio → plano general
+              </div>
+              <p class="visual">
+                El cerro advierte al gringo. Este, por ambición, reingresa solo.
+                El cerro se cierra de pronto y el gringo desaparece.
+              </p>
+              <p class="dialogo"><b>Cerro:</b> "Tú vas a volver a entrar."</p>
+            </div>
+          </div>
+
+          <div class="script-part">
+            <h3>
+              Parte B — Reinterpretación actual: Ingeniería de Sistemas (0:25 a
+              0:40)
+            </h3>
+            <div class="script-scene b">
+              <div class="tagline"><b>Escena B1</b> · Plano medio (15s)</div>
+              <p class="visual">
+                Transición de estilo: de la luz cálida del atardecer mítico a
+                una luz natural y limpia. Sala de reuniones contemporánea.
+                Representantes de una empresa —con carpetas y un mapa del
+                terreno— conversan con líderes de una comunidad boliviana
+                actual. Uno de los líderes sostiene la mirada, con firmeza.
+              </p>
+              <p class="dialogo">
+                <b>Narrador (voz en off):</b> "Ese mismo problema —entregar un
+                recurso sin saber realmente a quién pertenece— sigue ocurriendo
+                hoy."
+              </p>
+              <p class="dialogo">
+                <b>Líder comunitario:</b> "¿Y quién garantiza que esto se
+                cumpla?"
+              </p>
+            </div>
+            <div class="script-scene b">
+              <div class="tagline">
+                <b>Escena B2</b> · Plano detalle / pantalla (15s)
+              </div>
+              <p class="visual">
+                Una pantalla muestra el diagrama dibujándose paso a paso, de
+                izquierda a derecha: Solicitud → Evaluación y consulta
+                comunitaria → Acuerdo de beneficios → Autorización transparente.
+                La última caja se ilumina al completarse.
+              </p>
+              <p class="dialogo">
+                <b>Narrador:</b> "Un sistema de consulta previa y trazabilidad
+                responde exactamente a esa pregunta: no autoriza nada sin
+                verificar consentimiento, y deja un registro que cualquiera
+                puede auditar."
+              </p>
+            </div>
+          </div>
+
+          <div class="script-part" style="margin-bottom: 56px">
+            <h3>Parte C — Cierre y créditos (0:10 a 0:15)</h3>
+            <div class="script-scene c">
+              <div class="tagline"><b>Escena C1</b> · Plano general</div>
+              <p class="visual">Vista del cerro al anochecer.</p>
+              <p class="dialogo">
+                <b>Narrador:</b> "Así como el cerro exigía reconocer el vínculo
+                antes de entregar su riqueza, un buen sistema exige verificación
+                y consentimiento antes de entregar un recurso."
+              </p>
+              <p class="dialogo">
+                Créditos: relato, narrador original, estudiante, mención,
+                herramientas de IA utilizadas.
+              </p>
+            </div>
+          </div>
+
+          <h2 style="font-size: 28px; margin-bottom: 10px">Storyboard</h2>
+          <p class="lede">
+            Reemplaza cada recuadro por la imagen que generes en CapCut para esa
+            escena.
+          </p>
+          <div class="story-grid">
+            <div class="story-card">
+              <div class="story-img"><img src="atardecer_cerro.jpeg" /></div>
+              <div class="story-body">
+                <span class="n">01</span> ·
+                <span class="plano">Plano general</span>
+                <p>Atardecer, cerro Kallami en el altiplano.</p>
+                <div class="dur">12 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img"><img src="llegada.jpeg" alt="" /></div>
+              <div class="story-body">
+                <span class="n">02</span> ·
+                <span class="plano">Plano medio</span>
+                <p>Llegada del gringo con el hombre aymara.</p>
+                <div class="dur">10 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="300" controls>
+                  <source src="cerro_abre_ambos_entran.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">03</span> ·
+                <span class="plano">General → primer plano</span>
+                <p>El cerro se abre, puerta de piedra, ambos entran.</p>
+                <div class="dur">13 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <img src="interior_cerro.png" alt="" />
+              </div>
+              <div class="story-body">
+                <span class="n">04</span> ·
+                <span class="plano">Plano medio</span>
+                <p>Interior del cerro, cántaros de plata.</p>
+                <div class="dur">13 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="300" controls muted>
+                  <source src="cueva_responde_temblor.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">05</span> ·
+                <span class="plano">Primer plano</span>
+                <p>El cerro entrega plata al hombre aymara.</p>
+                <div class="dur">12 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="300" controls>
+                  <source src="Gringo_reingresa.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">06</span> ·
+                <span class="plano">Medio → general</span>
+                <p>Gringo reingresa; el cerro se cierra.</p>
+                <div class="dur">12 s · Parte A</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="300" controls muted>
+                  <source src="Socios.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">07</span> ·
+                <span class="plano">Plano medio</span>
+                <p>Empresa solicita extracción a una comunidad actual.</p>
+                <div class="dur">15 s · Parte B</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="160" controls>
+                  <source src="diagrama.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">08</span> ·
+                <span class="plano">Detalle / pantalla</span>
+                <p>Diagrama del sistema de consulta y trazabilidad.</p>
+                <div class="dur">15 s · Parte B</div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-img">
+                <video width="300" controls>
+                  <source src="cierre.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="story-body">
+                <span class="n">09</span> ·
+                <span class="plano">Plano general</span>
+                <p>Cierre, anochecer sobre el cerro, créditos.</p>
+                <div class="dur">12 s · Parte C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="camino" class="section">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">05</span> Camino del Héroe</p>
+          <h2>El viaje del hombre aymara</h2>
+          <p class="lede">
+            Aplicado al protagonista del relato: el hombre aymara.
+          </p>
+          <div class="camino-list">
+            <div class="camino-item" data-n="1">
+              <h3>Mundo ordinario</h3>
+              <p>
+                Vive su vida cotidiana en la comunidad, ajeno a la negociación
+                que se prepara sobre él.
+              </p>
+            </div>
+            <div class="camino-item" data-n="2">
+              <h3>Llamado</h3>
+              <p>
+                El gringo lo lleva hasta el cerro Kallami para "pagarle" con él.
+              </p>
+            </div>
+            <div class="camino-item" data-n="3">
+              <h3>Duda</h3>
+              <p>
+                Al ver que el cerro se abre y aparece una puerta, no sabe qué
+                destino le espera.
+              </p>
+            </div>
+            <div class="camino-item" data-n="4">
+              <h3>Mentor o ayuda</h3>
+              <p>
+                El propio cerro se revela como su abuelo (achachila) y lo
+                reconoce como su nieto.
+              </p>
+            </div>
+            <div class="camino-item" data-n="5">
+              <h3>Cruce del umbral</h3>
+              <p>
+                Entra al fondo del cerro, cruzando de la incertidumbre a la
+                revelación de su verdadero vínculo.
+              </p>
+            </div>
+            <div class="camino-item" data-n="6">
+              <h3>Pruebas</h3>
+              <p>
+                Es testigo de la tensión entre el cerro y el gringo, entre
+                parentesco y explotación.
+              </p>
+            </div>
+            <div class="camino-item" data-n="7">
+              <h3>Gran desafío</h3>
+              <p>
+                El momento en que el cerro decide no entregarlo y confronta al
+                gringo.
+              </p>
+            </div>
+            <div class="camino-item" data-n="8">
+              <h3>Recompensa</h3>
+              <p>
+                Recibe plata de los cántaros, no como mercancía sino como
+                reconocimiento de su lugar como nieto.
+              </p>
+            </div>
+            <div class="camino-item" data-n="9">
+              <h3>Regreso</h3>
+              <p>
+                Vuelve a la superficie y a su comunidad con la riqueza y el
+                conocimiento de su vínculo con el cerro.
+              </p>
+            </div>
+            <div class="camino-item" data-n="10">
+              <h3>Transformación</h3>
+              <p>
+                Comprende que su valor no está en ser objeto de intercambio,
+                sino en su pertenencia a la tierra y a su comunidad.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="actores" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">06</span> Lista de actores y función de cada uno
+          </p>
+          <h2>Actores del sistema</h2>
+          <div class="two-col">
+            <div class="table-wrap">
+              <h3 style="font-size: 15px; margin-bottom: 10px">En el relato</h3>
+              <table>
+                <tr>
+                  <th>Actor</th>
+                  <th>Función</th>
+                </tr>
+                <tr>
+                  <td>Cerro Kallami</td>
+                  <td>
+                    Guardián del recurso; verifica legitimidad antes de
+                    entregarlo.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Hombre aymara</td>
+                  <td>
+                    Ofrecido como pago; resulta ser el actor legítimo que recibe
+                    el recurso.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gringo</td>
+                  <td>
+                    Solicitante externo que intenta extraer el recurso sin
+                    cumplir la condición de vínculo.
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <h3 style="font-size: 15px; margin-bottom: 10px">
+                En la propuesta actual
+              </h3>
+              <table>
+                <tr>
+                  <th>Actor</th>
+                  <th>Función</th>
+                </tr>
+                <tr>
+                  <td>Empresa</td>
+                  <td>Presenta la solicitud de extracción del recurso.</td>
+                </tr>
+                <tr>
+                  <td>Comunidad</td>
+                  <td>
+                    Otorga o niega el consentimiento y define condiciones de
+                    beneficio.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Sistema digital</td>
+                  <td>
+                    Registra, evalúa y documenta el acuerdo, genera
+                    trazabilidad.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ente regulador</td>
+                  <td>
+                    Supervisa el proceso y puede sancionar o revocar
+                    autorizaciones.
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="diagrama" class="section">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">07</span> Diagrama sencillo del proceso
+          </p>
+          <h2>Diagrama del proceso</h2>
+          <div class="two-col">
+            <div>
+              <h3 style="font-size: 15px; margin-bottom: 14px">
+                Sistema en el relato
+              </h3>
+              <div class="sysflow gold">
+                <div class="box">
+                  <div class="t">Entrada</div>
+                  <div class="s">Persona entregada como pago</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Proceso</div>
+                  <div class="s">Cerro verifica el vínculo</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Salida</div>
+                  <div class="s">Plata entregada al nieto</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Consecuencia</div>
+                  <div class="s">Gringo reingresa y desaparece</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size: 15px; margin-bottom: 14px">
+                Sistema propuesto (actual)
+              </h3>
+              <div class="sysflow teal">
+                <div class="box">
+                  <div class="t">Entrada</div>
+                  <div class="s">Solicitud de extracción</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Proceso</div>
+                  <div class="s">Evaluación y consulta comunitaria</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Proceso</div>
+                  <div class="s">Acuerdo de beneficios registrado</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="box">
+                  <div class="t">Salida</div>
+                  <div class="s">Autorización transparente y trazable</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="eps" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">08</span> Entrada → Proceso → Salida
+          </p>
+          <h2>Entrada, proceso y salida</h2>
+          <div class="two-col">
+            <dl class="eps-block">
+              <h3>En el relato</h3>
+              <dt>Entrada</dt>
+              <dd>Una persona es entregada como pago por el recurso.</dd>
+              <dt>Proceso</dt>
+              <dd>
+                El cerro verifica si existe un vínculo de parentesco legítimo.
+              </dd>
+              <dt>Salida</dt>
+              <dd>
+                Si el vínculo es real, se entrega la riqueza a esa persona; si
+                alguien fuerza el sistema sin ese vínculo, el sistema lo
+                elimina.
+              </dd>
+            </dl>
+            <dl class="eps-block">
+              <h3>En la propuesta actual</h3>
+              <dt>Entrada</dt>
+              <dd>
+                Solicitud de extracción de un recurso por parte de una empresa.
+              </dd>
+              <dt>Proceso</dt>
+              <dd>
+                Evaluación de impacto, consulta previa a la comunidad,
+                negociación y registro de un acuerdo de beneficios.
+              </dd>
+              <dt>Salida</dt>
+              <dd>
+                Autorización transparente y trazable, sujeta a monitoreo
+                continuo.
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="problema" class="section">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">09</span> Problema identificado y propuesta de
+            mejora
+          </p>
+          <h2>El punto de falla, y cómo resolverlo</h2>
+          <div class="callout">
+            <div class="tag">Problema identificado</div>
+            <p>
+              En ambos sistemas, el punto de falla es el mismo: la posibilidad
+              de extraer un recurso sin verificación real de legitimidad ni
+              consentimiento de quien tiene derecho sobre él. En el relato lo
+              resuelve una entidad mítica; en el mundo actual, muchos proyectos
+              extractivos avanzan sin consulta previa efectiva ni trazabilidad
+              de los acuerdos.
+            </p>
+          </div>
+          <div class="improve">
+            <div class="tag">
+              Propuesta de mejora — Sistema de Consulta Previa y Trazabilidad de
+              Recursos Comunitarios
+            </div>
+            <ol>
+              <li>
+                Registra cada solicitud de extracción con datos verificables del
+                solicitante.
+              </li>
+              <li>
+                Obliga a un paso de consulta previa documentado antes de
+                cualquier autorización.
+              </li>
+              <li>
+                Registra el acuerdo de beneficios de forma trazable (quién
+                recibe qué, y cuándo).
+              </li>
+              <li>
+                Emite una autorización con historial auditable, monitoreado por
+                un ente regulador.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="ia" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">10</span> Evidencia de IA</p>
+          <h2>Herramientas, prompts, errores y correcciones</h2>
+          <p class="lede">
+            Cuatro herramientas de IA, cada una con un rol distinto:
+            Higgsfield.ai para las imágenes base de cada escena, PixVerse para
+            animar esas imágenes en video, Oreate.ia para transiciones y
+            movimientos específicos, y CapCut para la edición final (intro,
+            créditos, audio y transiciones).
+          </p>
+
+          <div class="ia-grid">
+            <div class="ia-card">
+              <div class="step-n">01</div>
+              <h3>Prompt usado (PixVerse / Oreate.ia)</h3>
+              <p>
+                "Quiero que hagas una transición de estilo: de la luz cálida del
+                atardecer mítico de la foto que te di, a una luz natural y
+                limpia. Sala de reuniones contemporánea como la de imagen."
+              </p>
+            </div>
+            <div class="ia-card">
+              <div class="step-n">02</div>
+              <h3>Resultado inicial</h3>
+              <p>
+                Las primeras imágenes y videos no describían bien lo que se
+                pedía, y entre escena y escena los personajes cambiaban de
+                vestimenta y hasta de rostro.
+              </p>
+            </div>
+            <div class="ia-card">
+              <div class="step-n">03</div>
+              <h3>Error detectado</h3>
+              <p>
+                Faltaba consistencia visual: cada prompt se interpretaba de
+                forma distinta, así que el mismo personaje no se veía igual de
+                una escena a otra.
+              </p>
+            </div>
+            <div class="ia-card">
+              <div class="step-n">04</div>
+              <h3>Corrección aplicada</h3>
+              <p>
+                Con ayuda de Claude y Gemini se generó una "biblia de
+                personajes": descripciones detalladas de cada rostro y
+                vestimenta, que se añadieron a todos los prompts posteriores de
+                Higgsfield.ai y PixVerse.
+              </p>
+            </div>
+            <div class="ia-card">
+              <div class="step-n">05</div>
+              <h3>Resultado mejorado</h3>
+              <p>
+                Los personajes mantuvieron rostro y vestimenta consistentes
+                entre escenas, y las transiciones (Oreate.ia) y la edición final
+                en CapCut lograron una narrativa visualmente coherente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="presentacion" class="section">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="num">11</span> Página web con la presentación integrada
+          </p>
+          <h2>La presentación, dentro de esta misma página</h2>
+          <div class="slides-wrap">
+            <div class="slides" id="slides">
+              <div class="slide active">
+                <div class="k">Slide 1</div>
+                <h3>Sobre el Cerro Kallami</h3>
+                <p>
+                  Proyecto de [Tu nombre] — Mención Ingeniería de Sistemas.
+                  Relato de Mariano Quispe Pucarani, Cota Cota, 2006.
+                </p>
+              </div>
+              <div class="slide">
+                <div class="k">Slide 2</div>
+                <h3>El relato</h3>
+                <p>
+                  Un forastero ofrece a una persona como pago por la plata del
+                  cerro. La montaña revela que esa persona es su nieto, y
+                  castiga la ambición del forastero.
+                </p>
+              </div>
+              <div class="slide">
+                <div class="k">Slide 3</div>
+                <h3>El problema</h3>
+                <p>
+                  Extraer un recurso sin verificar legitimidad ni pedir
+                  consentimiento a quien tiene derecho sobre él.
+                </p>
+              </div>
+              <div class="slide">
+                <div class="k">Slide 4</div>
+                <h3>La propuesta</h3>
+                <p>
+                  Un sistema de consulta previa y trazabilidad: solicitud →
+                  evaluación y consulta comunitaria → acuerdo de beneficios →
+                  autorización transparente.
+                </p>
+              </div>
+              <div class="slide">
+                <div class="k">Slide 5</div>
+                <h3>Conclusión</h3>
+                <p>
+                  Así como el cerro exigía reconocer el vínculo antes de
+                  entregar su riqueza, un buen sistema exige verificación y
+                  consentimiento antes de entregar un recurso.
+                </p>
+              </div>
+            </div>
+            <div class="slide-controls">
+              <button id="prevSlide">← Anterior</button>
+              <div class="dots" id="slideDots"></div>
+              <button id="nextSlide">Siguiente →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+
+      <section id="conclusiones" class="section">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">12</span> Conclusiones</p>
+          <h2>Lo que deja este relato</h2>
+          <p class="lede" style="max-width: 680px">
+            El cerro Kallami no castiga por castigar: exige verificación antes
+            de entregar lo que no es del todo suyo para dar. Esa misma exigencia
+            —confirmar legitimidad y consentimiento antes de actuar— es, en el
+            fondo, un principio de diseño de sistemas: ningún recurso debería
+            entregarse sin pasar antes por un control real.
+          </p>
+          <div class="reflect-box">
+            Espacio para tu reflexión personal: ¿qué aprendiste al conectar este
+            relato con tu mención? Reemplaza este texto.
+          </div>
+        </div>
+      </section>
+
+      <section id="creditos" class="section alt footer-section">
+        <div class="wrap">
+          <p class="eyebrow"><span class="num">14</span> Créditos</p>
+          <h2>Créditos</h2>
+          <dl class="credits-grid">
+            <div>
+                <dt>Relato</dt><dd>Sobre el Cerro Kallami</dd>
+                <dt>Narrador original</dt><dd>Mariano Quispe Pucarani</dd>
+                <dt>Recopilación</dt><dd>Cota Cota, 14 de mayo de 2006</dd>
+            </div>
+            <div>
+                <dt>Estudiante</dt><dd>[Tu nombre]</dd>
+                <dt>Mención</dt><dd>Ingeniería de Sistemas</dd>
+                <dt>Herramientas de IA</dt>
+                <dd>Higgsfield.ai (generación de imágenes de escena)</dd>
+                <dd>PixVerse (generación de video por escena)</dd>
+                <dd>Oreate.ia (transiciones y movimiento)</dd>
+                <dd>Claude / Gemini (guion, planificación y biblia de personajes)</dd>
+                <dd>CapCut (intro, créditos, edición, audio y transiciones)</dd>
+            </div>
+            </dl>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end">
+      Taller de Proyectos — Desafío audiovisual por menciones
+    </footer>
+
+    <script>
+      const progressBar = document.getElementById("progressBar");
+      function updateProgress() {
+        const h = document.documentElement;
+        const scrolled =
+          (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        progressBar.style.width = scrolled + "%";
+      }
+      document.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      const sections = document.querySelectorAll("main section[id]");
+      const trail = document.getElementById("trail");
+      const topnavLinks = document.querySelectorAll(".topnav a");
+
+      sections.forEach((sec) => {
+        const btn = document.createElement("button");
+        btn.setAttribute("data-target", sec.id);
+        btn.setAttribute("aria-label", sec.id);
+        btn.addEventListener("click", () =>
+          sec.scrollIntoView({ behavior: "smooth" }),
+        );
+        trail.appendChild(btn);
+      });
+      const trailButtons = trail.querySelectorAll("button");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              trailButtons.forEach((b) =>
+                b.classList.toggle("active", b.dataset.target === id),
+              );
+              topnavLinks.forEach((a) =>
+                a.classList.toggle(
+                  "active",
+                  a.getAttribute("href") === "#" + id,
+                ),
+              );
+            }
+          });
+        },
+        { rootMargin: "-45% 0px -45% 0px" },
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      const slideEls = document.querySelectorAll(".slide");
+      const dotsWrap = document.getElementById("slideDots");
+      let current = 0;
+      slideEls.forEach((_, i) => {
+        const d = document.createElement("span");
+        if (i === 0) d.classList.add("active");
+        dotsWrap.appendChild(d);
+      });
+      const dotEls = dotsWrap.querySelectorAll("span");
+      function showSlide(i) {
+        slideEls.forEach((s, idx) => s.classList.toggle("active", idx === i));
+        dotEls.forEach((d, idx) => d.classList.toggle("active", idx === i));
+        current = i;
+      }
+      document.getElementById("prevSlide").addEventListener("click", () => {
+        showSlide((current - 1 + slideEls.length) % slideEls.length);
+      });
+      document.getElementById("nextSlide").addEventListener("click", () => {
+        showSlide((current + 1) % slideEls.length);
+      });
+    </script>
+  </body>
+</html>
